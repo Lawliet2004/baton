@@ -28,10 +28,24 @@ three questions: what changed, what is broken, and what was decided and why.
 
 ## Quick start
 
-You need Git, Rust 1.91 or later, and a C compiler (for the built-in SQLite).
+Download Baton for x86-64 Linux or Windows from the
+[releases page](https://github.com/Lawliet2004/baton/releases), unpack it and
+put `baton` in a folder on your PATH. It needs Git. To check a download, compare
+it with `SHA256SUMS`, or confirm that this repo built it:
+
+```
+gh attestation verify <file> --repo Lawliet2004/baton
+```
+
+Or build it yourself, with Rust 1.91 or later and a C compiler:
 
 ```
 cargo install --locked --git https://github.com/Lawliet2004/baton
+```
+
+Then, in your project:
+
+```
 cd your-repo
 baton init      # propose baton.toml, and write it only if you say yes
 baton trust     # review the check commands and approve them

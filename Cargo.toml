@@ -1,0 +1,53 @@
+[package]
+name = "baton"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Shared, verified project state for coding agents"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Lawliet2004/baton"
+readme = "README.md"
+keywords = ["mcp", "agents", "git", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+# Other crates are already named baton on crates.io.
+publish = false
+
+[dependencies]
+# Errors that carry context up to the CLI and the MCP tools.
+anyhow = "1.0.105"
+# Subcommands, --help and argument errors.
+clap = { version = "4.6.10", features = ["derive"] }
+# Ctrl-C and termination must also stop a running check, on both platforms.
+ctrlc = { version = "3", features = ["termination"] }
+# File events for the server's watcher.
+notify = "9.0.1"
+# Token patterns for redaction and test-runner output.
+regex = "1.13.2"
+# The official MCP SDK.
+rmcp = { version = "3.17.0", default-features = false, features = ["macros", "server", "transport-io"] }
+# SQLite, compiled in so that nothing has to be installed.
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+# Schemas for the MCP tool inputs; rmcp's macros require it.
+schemars = "1.2.3"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+# Fingerprint hash, pure Rust.
+sha2 = "0.11.3"
+# The async runtime rmcp needs.
+tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread", "time"] }
+# baton.toml parsing.
+toml = "1.2.3"
+
+# Killing a timed-out check together with its children.
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process"] }
+[target.'cfg(windows)'.dependencies]
+process-wrap = { version = "11.1.0", default-features = false, features = ["std", "job-object"] }
+
+[dev-dependencies]
+# Throwaway Git repos in tests.
+tempfile = "3.27.0"
+
+[profile.release]
+lto = "thin"
+strip = true

@@ -28,7 +28,7 @@ three questions: what changed, what is broken, and what was decided and why.
 
 ## Quick start
 
-You need Git, Rust 1.89 or later, and a C compiler (for the built-in SQLite).
+You need Git, Rust 1.91 or later, and a C compiler (for the built-in SQLite).
 
 ```
 cargo install --locked --git https://github.com/Lawliet2004/baton
@@ -183,9 +183,11 @@ tested with Git 2.53 only.
 
 ## Platforms
 
-Developed and tested on Linux. The Windows code compiles, but has not been run
-on Windows. macOS is not a target; there, only the process group of a timed-out
-check is stopped.
+Tested on Linux and Windows on every change. macOS is not tested; there, only
+the process group of a timed-out check is stopped.
+
+On Windows, a check ends when every process it started has ended. If a tool
+leaves a background process running, the check may reach its timeout.
 
 ## License
 

@@ -31,7 +31,8 @@ three questions: what changed, what is broken, and what was decided and why.
 Download Baton for x86-64 Linux or Windows from the
 [releases page](https://github.com/Lawliet2004/baton/releases), unpack it and
 put `baton` in a folder on your PATH. It needs Git. To check a download, compare
-it with `SHA256SUMS`, or confirm that this repo built it:
+it with `SHA256SUMS`, or confirm that this repo built it. That needs a recent
+GitHub CLI; version 2.46 is too old:
 
 ```
 gh attestation verify <file> --repo Lawliet2004/baton
